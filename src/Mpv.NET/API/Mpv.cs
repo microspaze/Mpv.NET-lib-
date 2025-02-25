@@ -439,7 +439,7 @@ namespace Mpv.NET.API
                     if (disposing && EventLoop is IDisposable disposableEventLoop)
                         disposableEventLoop.Dispose();
 
-                    if (Handle != IntPtr.Zero)
+                    if (Handle != null && Handle != IntPtr.Zero)
                     {
                         Functions.TerminateDestroy(Handle);
                     }

@@ -7,9 +7,14 @@
 	xmlns:windowsForms="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
 	Closing="WindowOnClosing"
 	mc:Ignorable="d"
-	Height="450"
+	Height="520"
 	Width="800">
-	<WindowsFormsHost>
-		<windowsForms:Panel x:Name="PlayerHost" />
-	</WindowsFormsHost>
+    <StackPanel>
+		<WindowsFormsHost Width="800" Height="400">
+			<windowsForms:Panel x:Name="PlayerHost" />
+		</WindowsFormsHost>
+        <Button Click="Button_Click">Dispose</Button>
+        <Button Click="Button_Click_1">Reload</Button>
+        <Button Click="Button_Click_2">Reload 2</Button>
+    </StackPanel>
 </Window>

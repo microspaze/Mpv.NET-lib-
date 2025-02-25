@@ -42,16 +42,15 @@ namespace Mpv.NET.API
 		public MpvGetPropertyDouble GetPropertyDouble		{ get; private set; }
 		public MpvGetPropertyLong GetPropertyLong			{ get; private set; }
 
-		private IntPtr dllHandle;
+		private static IntPtr dllHandle;
 
 		private bool disposed = false;
 
 		public MpvFunctions(string dllPath)
 		{
-			LoadDll(dllPath);
-
-			LoadFunctions();
-		}
+            LoadDll(dllPath);
+            LoadFunctions();
+        }
 
 		private void LoadDll(string dllPath)
 		{
@@ -70,7 +69,7 @@ namespace Mpv.NET.API
 			ClientName				= LoadFunction<MpvClientName>("mpv_client_name");
 			Create					= LoadFunction<MpvCreate>("mpv_create");
 			Initialise				= LoadFunction<MpvInitialise>("mpv_initialize");
-			DetachDestroy			= LoadFunction<MpvDetachDestroy>("mpv_detach_destroy");
+			//DetachDestroy			= LoadFunction<MpvDetachDestroy>("mpv_detach_destroy");
 			TerminateDestroy		= LoadFunction<MpvTerminateDestroy>("mpv_terminate_destroy");
 			CreateClient			= LoadFunction<MpvCreateClient>("mpv_create_client");
 			LoadConfigFile			= LoadFunction<MpvLoadConfigFile>("mpv_load_config_file");
@@ -121,7 +120,7 @@ namespace Mpv.NET.API
 			{
 				if (!disposed)
 				{
-					WinFunctions.FreeLibrary(dllHandle);
+					//WinFunctions.FreeLibrary(dllHandle);
 				}
 
 				disposed = true;

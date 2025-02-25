@@ -10,19 +10,37 @@ namespace Mpv.NET.WPFExample
 		public MainWindow()
 		{
 			InitializeComponent();
-
-			player = new MpvPlayer(PlayerHost.Handle)
-			{
-				Loop = true,
-				Volume = 50
-			};
-			player.Load("http://techslides.com/demos/sample-videos/small.mp4");
-			player.Resume();
-		}
+        }
 
 		private void WindowOnClosing(object sender, System.ComponentModel.CancelEventArgs e)
 		{
-			player.Dispose();
-		}
-	}
+			player?.Dispose();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+			player?.Dispose();
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            LoadPlayer();
+        }
+
+        private void Button_Click_2(object sender, RoutedEventArgs e)
+        {
+            LoadPlayer(2);
+        }
+
+        private void LoadPlayer(int libVersion = 1)
+		{
+            player = new MpvPlayer(PlayerHost.Handle, $"C:\\Works\\ZZGithub\\Mpv.NET-lib-\\src\\Mpv.NET.WPFExample\\lib\\mpv-{libVersion}.dll")
+            {
+                Loop = true,
+                Volume = 50
+            };
+            player.Load("C:\\Users\\ZMARK\\Desktop\\outfile.mp4");
+            player.Resume();
+        }
+    }
 }
